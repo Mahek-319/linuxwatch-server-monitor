@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment and secrets
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# Backup files
+backup/
+backups/
+*.swp
+
+# System files
+.DS_Store

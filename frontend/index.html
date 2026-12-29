@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxWatch | Server Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>LinuxWatch</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <button class="menu active" onclick="showSection('overview', this)">▦ Overview</button>
+        <button class="menu" onclick="showSection('health', this)">◉ System Health</button>
+        <button class="menu" onclick="showSection('performance', this)">▤ Performance</button>
+
+        <div class="sidebar-bottom">Linux Server Monitor</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Monitoring Overview</h1>
+                <p>Monitor your Linux server in real time</p>
+            </div>
+
+            <div class="server-status">
+                <span class="status-dot"></span>
+                <span id="status">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="page-section">
+
+            <div class="welcome">
+                <div>
+                    <h2>Welcome to LinuxWatch</h2>
+                    <p>Here is your server performance summary.</p>
+                </div>
+                <span class="live-label">● LIVE MONITORING</span>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p>CPU USAGE</p>
+                    <h2 id="cpu">0%</h2>
+                    <span>Processor utilization</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>RAM USAGE</p>
+                    <h2 id="ram">0%</h2>
+                    <span>Memory utilization</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>DISK USAGE</p>
+                    <h2 id="disk">0%</h2>
+                    <span>Storage utilization</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>SYSTEM UPTIME</p>
+                    <h2 id="uptime">0h 0m</h2>
+                    <span>Time since last boot</span>
+                </div>
+            </div>
+
+            <div class="gauge-grid">
+                <div class="chart-card gauge-card">
+                    <h3>CPU Performance</h3>
+                    <div class="gauge-wrap">
+                        <canvas id="cpuGauge"></canvas>
+                        <span id="cpuGaugeValue">0%</span>
+                    </div>
+                </div>
+
+                <div class="chart-card gauge-card">
+                    <h3>RAM Performance</h3>
+                    <div class="gauge-wrap">
+                        <canvas id="ramGauge"></canvas>
+                        <span id="ramGaugeValue">0%</span>
+                    </div>
+                </div>
+
+                <div class="chart-card gauge-card">
+                    <h3>Disk Performance</h3>
+                    <div class="gauge-wrap">
+                        <canvas id="diskGauge"></canvas>
+                        <span id="diskGaugeValue">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid overview-bottom">
+                <div class="chart-card">
+                    <h3>Live Server Performance</h3>
+                    <p>CPU and RAM usage over time</p>
+                    <canvas id="overviewChart"></canvas>
+                </div>
+
+                <div class="chart-card server-info">
+                    <h3>Monitoring Information</h3>
+                    <div class="info-row">
+                        <span>Project</span>
+                        <strong>LinuxWatch</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Monitoring API</span>
+                        <strong>/api/metrics</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Refresh Interval</span>
+                        <strong>5 Seconds</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Monitoring Status</span>
+                        <strong class="healthy-text">Active</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYSTEM HEALTH SECTION -->
+        <section id="health" class="page-section" style="display:none;">
+
+            <div class="welcome">
+                <div>
+                    <h2>System Health</h2>
+                    <p>Current health status of your Linux server.</p>
+                </div>
+            </div>
+
+            <div class="health-summary">
+                <div class="chart-card">
+                    <p>OVERALL SYSTEM HEALTH</p>
+                    <h2 id="overallHealth">Checking...</h2>
+                </div>
+            </div>
+
+            <div class="health-grid">
+                <div class="chart-card">
+                    <h3>CPU Health</h3>
+                    <h2 id="cpuHealth">Checking...</h2>
+                    <p id="cpuHealthValue">0% usage</p>
+                </div>
+
+                <div class="chart-card">
+                    <h3>RAM Health</h3>
+                    <h2 id="ramHealth">Checking...</h2>
+                    <p id="ramHealthValue">0% usage</p>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Disk Health</h3>
+                    <h2 id="diskHealth">Checking...</h2>
+                    <p id="diskHealthValue">0% usage</p>
+                </div>
+            </div>
+
+            <div class="chart-card health-chart-card">
+                <h3>System Health Analysis</h3>
+                <p>Resource utilization comparison</p>
+                <canvas id="healthChart"></canvas>
+            </div>
+        </section>
+
+        <!-- PERFORMANCE SECTION -->
+        <section id="performance" class="page-section" style="display:none;">
+
+            <div class="welcome">
+                <div>
+                    <h2>Server Performance</h2>
+                    <p>Detailed CPU, RAM and disk performance monitoring.</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>CPU & RAM Usage</h3>
+                    <p>Live resource utilization</p>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Disk Usage</h3>
+                    <p>Used and available storage</p>
+                    <canvas id="diskChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            LinuxWatch — Linux Server Monitoring Dashboard
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
