@@ -46,6 +46,9 @@ linuxwatch-server-monitor/
 └── .gitignore
 ```
 
+## Architecture
+<img width="2140" height="1152" alt="image" src="https://github.com/user-attachments/assets/40f73be3-d89c-455d-9506-2cb0aac0cce5" />
+
 ## Run Locally
 
 ### 1. Clone the repository
