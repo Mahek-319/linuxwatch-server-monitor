@@ -108,9 +108,6 @@ This project provided hands-on practice with:
 
 **Mahek Gupta**
 
-- GitHub: [Mahek-319](https://github.com/Mahek-319)
-- Repository: [LinuxWatch](https://github.com/Mahek-319/linuxwatch-server-monitor)
-
 ---
 
 *Built as a hands-on Linux Administration and Server Monitoring project.*
